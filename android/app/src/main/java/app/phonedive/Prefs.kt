@@ -30,7 +30,7 @@ class Prefs(context: Context) {
     // ---- Active AI Provider ----
     // "skydive" | "gemini_live" | "openai_realtime" | "openrouter" | "chatgpt" | "deepseek" | "gemini_flash" | "claude"
     var provider: String
-        get() = sp.getString("provider", null) ?: if (!geminiKey.isNullOrBlank()) "gemini_live" else "deepseek"
+        get() = sp.getString("provider", null) ?: if (!geminiKey.isNullOrBlank()) "gemini_live" else "nefertiti"
         set(v) = put("provider", v)
 
     /** Automatic backup failover for turn-based providers: "auto" | "off" | provider id. */
