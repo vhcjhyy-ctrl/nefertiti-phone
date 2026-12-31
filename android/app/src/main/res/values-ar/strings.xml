@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">PhoneDive</string>
+    <string name="app_name">نفرتيتي</string>
     <string name="service_name">تحكم PhoneDive</string>
     <string name="service_description">يسمح لتطبيق PhoneDive بقراءة الشاشة والتقاط نوافذ التطبيقات والنقر والسحب والتمرير والكتابة عندما تطلب ذلك. لا يعمل شيء حتى تقوم بتشغيل PhoneDive.</string>
     <string name="notif_service_name">ذاكرة PhoneDive</string>
@@ -100,6 +100,11 @@
     <string name="provider_tag_connected">متصل</string>
     <string name="provider_tag_your_plan">خطتك</string>
     <string name="provider_tag_ready">جاهز</string>
+    <string name="provider_tag_nefertiti">كود الدخول</string>
+    <string name="hint_nefertiti_code">كود دخول نفرتيتي</string>
+    <string name="toast_nefertiti_code_saved">تم حفظ كود نفرتيتي</string>
+    <string name="nefertiti_note">نفرتيتي هي محرك أحمد نفسه من خلال بوابته. الرد نصي بس: الشاشة بتتبعت نص، ومفيش صورة أو صوت مباشر لسه.</string>
+    <string name="err_add_nefertiti_code">اكتب كود دخول نفرتيتي الأول</string>
     <string name="provider_tag_free_api">API مجاني</string>
     <string name="provider_tag_local_bridge">جسر محلي</string>
     <string name="openai_rt_desc">واجهة OpenAI Realtime الرسمية · صوت فوري 24 kHz + شاشة حية + أدوات</string>
@@ -443,6 +448,7 @@
     <string name="about_gemini_flash">مهام سريعة خطوة بخطوة من Google.</string>
     <string name="about_deepseek">مهام سريعة وقليلة التكلفة خطوة بخطوة.</string>
     <string name="about_openrouter">مئات النماذج بمفتاح واحد.</string>
+    <string name="about_nefertiti">محرك أحمد نفسه (نفرتيتي) من خلال بوابته. رد نصي؛ مفيش صورة أو صوت مباشر لسه.</string>
     <string name="about_claude">يعمل عبر جسر Claude على حاسوبك.</string>
     <string name="sheet_use">استخدم %1$s</string>
     <string name="section_about">عن التطبيق</string>

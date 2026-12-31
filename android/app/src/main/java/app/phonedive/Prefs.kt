@@ -82,6 +82,9 @@ class Prefs(context: Context) {
     var openrouterModel: String get() = str("openrouter_model", OpenRouterCatalog.DEFAULT_MODEL); set(v) = put("openrouter_model", v)
     var openrouterBackupModel: String get() = str("openrouter_backup_model", ""); set(v) = put("openrouter_backup_model", v)
     var openrouterModelsJson: String get() = str("openrouter_models_json", ""); set(v) = put("openrouter_models_json", v)
+    // ---- نفرتيتي (Nefertiti): his own engine, through his own gateway ----
+    var nefertitiBaseUrl: String get() = str("nefertiti_base", "https://nefertiti-web.fehtc2.workers.dev"); set(v) = put("nefertiti_base", v)
+    var nefertitiModel: String get() = str("nefertiti_model", "nefertiti"); set(v) = put("nefertiti_model", v)
     val openrouterModels: List<OpenRouterModelInfo>
         get() = OpenRouterModelInfo.listFromJson(openrouterModelsJson).ifEmpty { OpenRouterCatalog.curated }
     /** Adaptive reasoning mode for turn-based planners (OpenRouter, DeepSeek, Gemini Flash, ChatGPT): "auto" | "off" | "low". */
@@ -205,6 +208,7 @@ class Prefs(context: Context) {
             "chatgpt" -> chatGptSignedIn
             "deepseek" -> !deepseekKey.isNullOrBlank()
             "claude" -> bridgeUrl.isNotBlank()
+            "nefertiti" -> !nefertitiCode.isNullOrBlank()
             else -> true
         }
 
@@ -216,6 +220,7 @@ class Prefs(context: Context) {
         "chatgpt" -> chatGptSignedIn
         "deepseek" -> !deepseekKey.isNullOrBlank()
         "claude" -> bridgeUrl.isNotBlank()
+        "nefertiti" -> !nefertitiCode.isNullOrBlank()
         else -> false
     }
 
@@ -228,6 +233,7 @@ class Prefs(context: Context) {
         set(v) = setSecret("gmk", v)
     var openaiKey: String? get() = getSecret("oak"); set(v) = setSecret("oak", v)
     var openrouterKey: String? get() = getSecret("ork"); set(v) = setSecret("ork", v)
+    var nefertitiCode: String? get() = getSecret("nfc"); set(v) = setSecret("nfc", v)
     var chatGptAccessToken: String? get() = getSecret("cg_at"); set(v) = setSecret("cg_at", v)
     var chatGptRefreshToken: String? get() = getSecret("cg_rt"); set(v) = setSecret("cg_rt", v)
     var skydiveAccessToken: String? get() = getSecret("sd_at"); set(v) = setSecret("sd_at", v)

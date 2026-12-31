@@ -392,6 +392,7 @@ class ModelSheet(
         val hint = when (shown) {
             "openai_realtime" -> R.string.hint_openai_key
             "openrouter" -> R.string.hint_openrouter_key
+            "nefertiti" -> R.string.hint_nefertiti_code
             "deepseek" -> R.string.hint_deepseek_key
             else -> R.string.hint_gemini_key
         }
@@ -412,6 +413,7 @@ class ModelSheet(
             when (shown) {
                 "openai_realtime" -> prefs.openaiKey = key
                 "openrouter" -> prefs.openrouterKey = key
+                "nefertiti" -> prefs.nefertitiCode = key
                 "deepseek" -> prefs.deepseekKey = key
                 else -> prefs.geminiKey = key
             }
@@ -456,6 +458,7 @@ class ModelSheet(
             "gemini_flash" to R.string.about_gemini_flash,
             "deepseek" to R.string.about_deepseek,
             "openrouter" to R.string.about_openrouter,
+            "nefertiti" to R.string.about_nefertiti,
             "claude" to R.string.about_claude,
         )
     }

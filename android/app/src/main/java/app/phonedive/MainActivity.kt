@@ -1892,6 +1892,7 @@ class MainActivity : Activity() {
             Triple("deepseek", "DeepSeek Flash", getString(if (prefs.deepseekKey != null) R.string.provider_tag_ready else R.string.provider_tag_api_key)),
             Triple("gemini_flash", "Gemini 3.8 Flash", getString(R.string.provider_tag_free_api)),
             Triple("claude", "Claude", getString(R.string.provider_tag_local_bridge)),
+            Triple("nefertiti", "نفرتيتي", getString(if (prefs.nefertitiCode != null) R.string.provider_tag_ready else R.string.provider_tag_nefertiti)),
         )
         for ((id, title, tag) in items) {
             val active = prefs.provider == id
@@ -2035,6 +2036,25 @@ class MainActivity : Activity() {
                 providerConfig.addView(keyActions, lp(bottom = 6))
                 addOpenRouterModelPickers()
                 addThinkingPicker()
+            }
+            "nefertiti" -> {
+                val savedCode = prefs.nefertitiCode
+                val codeHint = if (!savedCode.isNullOrBlank()) {
+                    getString(R.string.hint_key_saved_last4_fmt, savedCode.takeLast(2))
+                } else {
+                    getString(R.string.hint_nefertiti_code)
+                }
+                val codeField = cleanInput(codeHint, "", secret = true)
+                providerConfig.addView(keySaveRow(codeField, getString(R.string.btn_save)) {
+                    codeField.text.toString().trim().takeIf { it.isNotEmpty() }?.let {
+                        prefs.nefertitiCode = it
+                        codeField.setText("")
+                        AgentService.instance?.applySettings()
+                        Toast.makeText(this, getString(R.string.toast_nefertiti_code_saved), Toast.LENGTH_SHORT).show()
+                        renderProviders()
+                    }
+                }, lp(bottom = 6))
+                providerConfig.addView(mutedText(getString(R.string.nefertiti_note)))
             }
             "chatgpt" -> {
                 val btn = pillButton(

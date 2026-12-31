@@ -14,11 +14,11 @@ android {
     namespace = "app.phonedive"
     compileSdk = 37
     defaultConfig {
-        applicationId = "app.phonedive"
+        applicationId = "app.nefertiti.phone"
         minSdk = 30
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.0.11"
+        versionCode = 14
+        versionName = "1.1.0-nefertiti"
         // Phones only. The x86 libraries are for emulators and added more than 110 MB.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SEED_GEMINI_KEY", "\"${localStr("phonedive.gemini.key")}\"")
